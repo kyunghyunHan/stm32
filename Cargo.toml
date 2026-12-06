@@ -26,6 +26,19 @@ test = false
 bench = false
 
 [[bin]]
+name = "uart_test"
+path = "src/f446re/rust/uart_test.rs"
+required-features = ["f446"]
+test = false
+bench = false
+
+[[bin]]
+name = "uart_interrupt"
+path = "src/f446re/rust/uart_interrupt.rs"
+required-features = ["f446"]
+test = false
+bench = false
+[[bin]]
 name = "uart"
 path = "src/f446re/rust/uart_echo_greeting.rs"
 required-features = ["f446"]
@@ -36,7 +49,7 @@ bench = false
 # 실행할 F446 Rust 소스를 바꾸려면 아래 path를 수정하세요.
 [[bin]]
 name = "active-f446"
-path = "src/f446re/rust/uart_rx_led_control.rs"
+path = "src/f446re/rust/uart_interrupt.rs"
 required-features = ["f446"]
 test = false
 bench = false
