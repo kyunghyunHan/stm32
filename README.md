@@ -60,6 +60,7 @@ openocd \
 기존 C 빌드 설정인 Makefile은 소스 경로를 맞춰 유지했습니다. 위 파일을 다시 빌드하려면 `make MCU=f429 MODE=register EXAMPLE=uart_echo`를 사용할 수 있습니다. Make로 Flash/실행할 필요는 없습니다. MCU·예제에 맞는 ELF를 선택하세요.
 
 - [Rust·C 직접 실행 명령](docs/BUILD_RUN.md)
+- [F429ZI BLDC 6-step 출력 실습](docs/BLDC_F429ZI.md)
 - [현재 구조 변경 사항](docs/REFACTOR_REPORT.md)
 - [파일별 분석](docs/INVENTORY.md)
 - [레지스터·MCU 학습](docs/REGISTER_LEARNING.md)

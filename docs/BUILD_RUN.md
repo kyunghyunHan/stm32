@@ -89,6 +89,9 @@ HAL 버전은 소스의 `register`를 `hal`로, ELF 출력 경로의 `register`�
 
 ## C — F429 UART echo
 
+F429ZI의 TIM1/CHxN을 사용하는 LED 6-Step 예제는
+[BLDC LED 검증 안내](BLDC_F429ZI.md)의 빌드·다운로드 명령을 사용합니다.
+
 대상: `src/f429zi/register/uart_echo.c`. USART3 PD8 TX / PD9 RX AF7, HSI 16 MHz 가정, 9600 baud / 8N1.
 
 ```sh

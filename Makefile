@@ -64,6 +64,8 @@ SOURCE_f429_register_uart_external_button_tx := src/f429zi/register/uart_externa
 SOURCE_f429_register_uart_button_led_report := src/f429zi/register/uart_button_led_report.c
 SOURCE_f429_register_uart_button_led_sync := src/f429zi/register/uart_button_led_sync.c
 SOURCE_f429_register_can_loopback_led := src/f429zi/register/can_loopback_led.c
+f429_register_EXAMPLES += bldc_six_step
+SOURCE_f429_register_bldc_six_step := src/f429zi/register/bldc_six_step.c
 f429_hal_EXAMPLES :=
 f767_register_EXAMPLES := adc_polling exti_button_led_toggle timer_interrupt_led_toggle uart_rx_increment_tx_polling
 SOURCE_f767_register_adc_polling := src/f767vi/register/adc_polling.c
@@ -118,6 +120,9 @@ HAL_DIR := $(SDK)/Drivers/STM32$(FAMILY_UPPER)xx_HAL_Driver
 STARTUP := $(DEVICE)/Source/Templates/gcc/startup_$(DEVICE_NAME).s
 TARGET := $(BUILD_DIR)/$(EXAMPLE)
 SOURCES := $(APP_SOURCE) $(SYSTEM) system/runtime.c
+ifeq ($(MCU)/$(IMPL)/$(EXAMPLE),f429/register/bldc_six_step)
+SOURCES += src/f429zi/register/bldc_driver.c
+endif
 PROJECT_CPPFLAGS += -D$(DEVICE_DEFINE) -I$(SDK)/Drivers/CMSIS/Include -I$(DEVICE)/Include
 CONFIG_FILES = $(DEVICE)/Include/$(DEVICE_NAME).h $(SDK)/Drivers/CMSIS/Include/core_cm$(if $(filter f767,$(MCU)),7,4).h
 HAL_MODULES := hal hal_cortex hal_gpio hal_rcc hal_rcc_ex hal_pwr hal_pwr_ex hal_flash hal_flash_ex
@@ -140,6 +145,12 @@ PROJECT_LDFLAGS := $(ARCH_FLAGS) -T$(LINKER_SCRIPT) -nostartfiles --specs=nano.s
 CLANG_FORMAT ?= clang-format
 FORMAT_SOURCES := $(shell find src system -name '*.c' -o -name '*.h')
 .PHONY: check-config stm32-check check stm32-build check-all build-all check-boards build-boards clean help lint fmt fmt-check check-snippets list
+.PHONY: test-bldc
+HOST_CC ?= cc
+test-bldc:
+	@mkdir -p target/tests
+	$(HOST_CC) -std=c11 -Wall -Wextra -Werror -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -DSTM32F429xx -I$(CUBE_F4)/Drivers/CMSIS/Include -I$(CUBE_F4)/Drivers/CMSIS/Device/ST/STM32F4xx/Include tests/bldc_register_test.c -o target/tests/bldc_register_test
+	target/tests/bldc_register_test
 check-config:
 	@case "$(MCU)" in f446|f429|f767) ;; *) echo 'ERROR: BOARD=f446re|f429zi|f767vi or MCU=f446|f429|f767'; exit 1;; esac
 	@case "$(IMPL)" in register|hal) ;; *) echo 'ERROR: MODE=register|hal (legacy F429: team)'; exit 1;; esac
@@ -175,5 +186,6 @@ clean:
 	rm -rf target
 help:
 	@echo 'make BOARD=f429zi EXAMPLE=uart_echo [MODE=register|hal]'
+	@echo 'make BOARD=f429zi MODE=register EXAMPLE=bldc_six_step | make test-bldc'
 	@echo 'make list | build-all | build-boards | check-all | check-boards | check-snippets'
 	@echo 'SDK overrides: CUBE_F4=/path CUBE_F7=/path CROSS_COMPILE=arm-none-eabi-'
